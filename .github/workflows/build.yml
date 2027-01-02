@@ -11,6 +11,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o nazzelha.zip
+      - name: Fetch cobalt instance list and try it
+        continue-on-error: true
+        run: python3 .github/probe.py
       - uses: actions/cache@v4
         with: { path: app/nazzelha.keystore, key: nazzelha-signing-v2 }
       - name: Create signing key if there is none
