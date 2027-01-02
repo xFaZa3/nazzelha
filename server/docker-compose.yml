@@ -1,0 +1,26 @@
+services:
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment: { DOMAIN: "${DOMAIN}" }
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "caddy:/data"]
+  api:
+    build: ./api
+    restart: unless-stopped
+    environment: { API_KEY: "${API_KEY}", ALLOW_TUNNEL: "${ALLOW_TUNNEL:-0}" }
+    volumes: ["./cookies:/cookies"]
+  cobalt:
+    image: ghcr.io/imputnet/cobalt:11
+    restart: unless-stopped
+    environment:
+      API_URL: "https://${DOMAIN}/"
+      COOKIE_PATH: "/cookies/cobalt.json"
+      YOUTUBE_SESSION_SERVER: "${YOUTUBE_SESSION_SERVER:-}"
+    volumes: ["./cookies:/cookies"]
+  # PO token generator for YouTube: docker compose --profile youtube up -d
+  yt-session:
+    image: ghcr.io/imputnet/yt-session-generator:webserver
+    restart: unless-stopped
+    profiles: ["youtube"]
+volumes: { caddy: {} }

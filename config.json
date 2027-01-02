@@ -1,5 +1,9 @@
 {
   "ig_app_id": "936619743392459",
   "ig_doc_id": "8845758582119845",
-  "ig_headers": { "X-Requested-With": "XMLHttpRequest" }
+  "ig_headers": {
+    "X-Requested-With": "XMLHttpRequest"
+  },
+  "server_url": "",
+  "api_key": ""
 }
